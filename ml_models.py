@@ -102,8 +102,12 @@ print("Testing target:", y_test.shape)
 
 
 # Check that feature names and ordering match
-print("\nMatching feature columns:")
-print(X_train.columns.equals(X_test.columns))
+# Check that feature names and ordering match
+assert X_train.columns.equals(X_test.columns), (
+    "Training and testing feature columns do not match."
+)
+
+print("\nTraining and testing feature columns match.")
 
 
 # ============================================================
